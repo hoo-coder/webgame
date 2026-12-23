@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교육용 블랙잭</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="game-header">
+      <a class="back-link" href="../../index.html">← 메인으로</a>
+      <h1>교육용 블랙잭</h1>
+    </header>
 
+    <main class="game-board">
+      <section class="scoreboard" aria-label="전적">
+        <div class="score-item">
+          <span class="score-label">승</span>
+          <strong id="wins-count">0</strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">무</span>
+          <strong id="draws-count">0</strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">패</span>
+          <strong id="losses-count">0</strong>
+        </div>
+      </section>
+
+      <p id="status-message" class="status-message" aria-live="polite">
+        New Game 버튼을 눌러 게임을 시작하세요.
+      </p>
+
+      <section class="hand-section" aria-label="딜러 영역">
+        <div class="hand-header">
+          <h2>딜러</h2>
+          <span id="dealer-score" class="hand-score">점수: -</span>
+        </div>
+        <div id="dealer-cards" class="card-list" aria-live="polite"></div>
+      </section>
+
+      <section class="hand-section" aria-label="플레이어 영역">
+        <div class="hand-header">
+          <h2>플레이어</h2>
+          <div class="hand-meta">
+            <span id="player-score" class="hand-score">점수: -</span>
+            <span id="player-hand-type" class="hand-type"></span>
+          </div>
+        </div>
+        <div id="player-cards" class="card-list" aria-live="polite"></div>
+      </section>
+
+      <section class="controls" aria-label="게임 조작">
+        <button id="hit-btn" type="button" disabled>Hit</button>
+        <button id="stand-btn" type="button" disabled>Stand</button>
+        <button id="new-game-btn" type="button">New Game</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

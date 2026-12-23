@@ -1,0 +1,266 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0B0E17;
+  color: #F8FAFC;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app {
+  width: 100%;
+  min-width: 0;
+  max-width: 848px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #1E293B;
+}
+
+.back-link:hover {
+  color: #F8FAFC;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.game-board {
+  width: 100%;
+  min-width: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.score-item {
+  min-width: 84px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.score-label {
+  color: #CBD5E1;
+  font-weight: 600;
+}
+
+.status-message {
+  margin: 0;
+  min-height: 28px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #0F172A;
+  color: #F8FAFC;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status-message[data-tone="win"] {
+  color: #4ADE80;
+}
+
+.status-message[data-tone="lose"] {
+  color: #FB7185;
+}
+
+.status-message[data-tone="push"] {
+  color: #FBBF24;
+}
+
+.status-message[data-tone="notice"] {
+  color: #38BDF8;
+}
+
+.hand-section {
+  background-color: #0F172A;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hand-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hand-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hand-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hand-score {
+  color: #CBD5E1;
+  font-weight: 700;
+}
+
+.hand-type {
+  font-size: 14px;
+  font-weight: 700;
+  color: #38BDF8;
+}
+
+.card-list {
+  min-height: 92px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card {
+  width: 64px;
+  height: 90px;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  border: 2px solid #CBD5E1;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 700;
+  user-select: none;
+}
+
+.card--red {
+  color: #E11D48;
+}
+
+.card-rank {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.card-suit {
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #1D4ED8 0%, #0F172A 100%);
+  color: #F8FAFC;
+  border-color: #38BDF8;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  min-width: 84px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background-color: #334155;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #FBBF24;
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .app {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .game-header h1 {
+    font-size: 30px;
+  }
+
+  .game-board {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .card {
+    width: 72px;
+    height: 100px;
+  }
+}

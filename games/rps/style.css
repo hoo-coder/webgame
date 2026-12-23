@@ -1,1 +1,273 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0F172A;
+  color: #F8FAFC;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app {
+  width: 100%;
+  max-width: 848px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #1E293B;
+}
+
+.back-link:hover {
+  color: #F8FAFC;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.round-badge {
+  background-color: #1E293B;
+  color: #F8FAFC;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-weight: 700;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ready-screen,
+.game-board {
+  background-color: #1E293B;
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ready-screen[hidden],
+.game-board[hidden],
+.final-result[hidden] {
+  display: none;
+}
+
+.ready-screen h2 {
+  margin: 0;
+  font-size: 24px;
+  text-align: center;
+}
+
+.ready-screen p {
+  margin: 0;
+  color: #CBD5E1;
+  text-align: center;
+}
+
+.scoreboard {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.score-item {
+  min-width: 84px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.score-label {
+  color: #CBD5E1;
+  font-weight: 600;
+}
+
+.final-result {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.matchup {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.choice-card {
+  flex: 1 1 108px;
+  max-width: 220px;
+  min-height: 104px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #0F172A;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fighter-label {
+  color: #CBD5E1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.choice-value {
+  font-size: 28px;
+}
+
+.vs-label {
+  color: #CBD5E1;
+  font-weight: 700;
+}
+
+.result-message {
+  margin: 0;
+  min-height: 28px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.result-message[data-result="승리"],
+.final-result[data-result="승리"] {
+  color: #4ADE80;
+}
+
+.result-message[data-result="패배"],
+.final-result[data-result="패배"] {
+  color: #FB7185;
+}
+
+.result-message[data-result="무승부"],
+.final-result[data-result="무승부"] {
+  color: #FBBF24;
+}
+
+.result-message[data-paused="true"] {
+  color: #38BDF8;
+}
+
+.choice-controls,
+.flow-controls {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background-color: #334155;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+.danger-btn:not(:disabled) {
+  background-color: #E11D48;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.4);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #FBBF24;
+  outline-offset: 2px;
+}
+
+.game-footer {
+  text-align: center;
+  color: #CBD5E1;
+  font-size: 14px;
+}
+
+.game-footer p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .app {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .game-header h1 {
+    font-size: 30px;
+  }
+
+  .ready-screen,
+  .game-board {
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .choice-card {
+    min-height: 124px;
+  }
+}

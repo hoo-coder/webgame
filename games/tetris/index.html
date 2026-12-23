@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테트리스 1:1 AI 대전</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app">
+    <header class="game-header">
+      <div class="header-left">
+        <a class="back-link" href="../../index.html">← 메인으로</a>
+        <h1>TETRIS 1:1 AI</h1>
+      </div>
+
+      <div class="header-controls">
+        <label class="difficulty-label" for="difficulty-select">난이도</label>
+        <select id="difficulty-select" aria-label="AI 난이도 선택">
+          <option value="easy">쉬움</option>
+          <option value="normal" selected>보통</option>
+          <option value="hard">어려움</option>
+        </select>
+        <button id="sound-toggle-btn" type="button" aria-pressed="true">사운드 켜짐</button>
+        <button id="pause-btn" type="button" disabled>일시정지</button>
+        <button id="start-btn" type="button">시작</button>
+      </div>
+    </header>
+
+    <p id="game-status" class="game-status" aria-live="polite">
+      난이도를 선택하고 시작 버튼을 누르세요.
+    </p>
+
+    <main class="arena">
+      <aside class="side-panel left-panel" aria-label="홀드 및 점수 정보">
+        <div class="panel-box hold-box">
+          <h2>HOLD</h2>
+          <canvas id="hold-canvas" width="96" height="96" aria-label="홀드 블록"></canvas>
+        </div>
+
+        <div class="panel-box stats-box">
+          <div class="stat-row">
+            <span>점수</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>라인</span>
+            <strong id="lines-value">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>콤보</span>
+            <strong id="combo-value">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="center-panel" aria-label="플레이어 보드">
+        <div id="garbage-gauge" class="garbage-gauge" aria-label="대기 중인 방해 줄">
+          <div id="garbage-bar" class="garbage-bar"></div>
+          <span id="garbage-count" class="garbage-count">방해 0</span>
+        </div>
+
+        <canvas id="player-canvas" width="300" height="600" aria-label="플레이어 테트리스 보드"></canvas>
+      </section>
+
+      <aside class="side-panel right-panel" aria-label="다음 블록 및 AI 보드">
+        <div class="panel-box next-box">
+          <h2>NEXT</h2>
+          <canvas id="next-canvas" width="96" height="240" aria-label="다음 블록 목록"></canvas>
+        </div>
+
+        <div class="panel-box ai-box">
+          <h2>AI 보드</h2>
+          <canvas id="ai-canvas" width="150" height="300" aria-label="AI 테트리스 보드"></canvas>
+          <p id="ai-status" class="ai-status" aria-live="polite">대기 중</p>
+        </div>
+      </aside>
+    </main>
+
+    <section class="touch-controls" aria-label="모바일 터치 조작">
+      <div class="touch-row">
+        <button type="button" class="touch-btn" data-action="hold">HOLD</button>
+        <button type="button" class="touch-btn" data-action="rotate">↻ 회전</button>
+      </div>
+      <div class="touch-row">
+        <button type="button" class="touch-btn" data-action="left" aria-label="왼쪽 이동">◀</button>
+        <button type="button" class="touch-btn" data-action="soft-drop" aria-label="소프트 드롭">▼</button>
+        <button type="button" class="touch-btn" data-action="right" aria-label="오른쪽 이동">▶</button>
+        <button type="button" class="touch-btn" data-action="hard-drop" aria-label="하드 드롭">⤓</button>
+      </div>
+    </section>
+
+    <footer class="keyboard-guide">
+      <p>←/→ 이동 · ↑/X 회전 · ↓ 소프트 드롭 · Space 하드 드롭 · C/Shift 홀드 · P/Esc 일시정지</p>
+    </footer>
+  </div>
+</body>
+
+</html>

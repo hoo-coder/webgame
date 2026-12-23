@@ -1,49 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>나의 프로필</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠퍼스 오락실</title>
+  <link rel="stylesheet" href="arcade.css">
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🎮</span>
+        <span>캠퍼스 오락실</span>
+      </a>
+      <nav class="topbar-nav" aria-label="상위 이동">
+        <a class="top-link" href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="card">
+  <div class="portal-layout">
+    <aside class="sidebar" aria-label="게임 검색 및 분류">
+      <div class="search-box">
+        <label class="sr-only" for="game-search">게임 검색</label>
+        <input id="game-search" type="search" placeholder="검색 (예: 테트리스, 카드)" autocomplete="off">
+      </div>
 
-        <nav class="menu">
-            <a href="index.html">홈</a>
-            <a href="about.html">소개</a>
-        </nav>
+      <nav class="category-list" aria-label="게임 카테고리">
+        <button type="button" class="category-btn is-active" data-category="all" aria-pressed="true">🎮 모든 게임</button>
+        <button type="button" class="category-btn" data-category="아케이드" aria-pressed="false">🕹️ 아케이드</button>
+        <button type="button" class="category-btn" data-category="퍼즐" aria-pressed="false">🧩 퍼즐</button>
+        <button type="button" class="category-btn" data-category="카드" aria-pressed="false">🃏 카드</button>
+      </nav>
+    </aside>
 
-        <h1>나의 프로필</h1>
-        <img src="profile.png" alt="프로필 사진" width="160">
-        <p>웹 개발을 배우는 슈퍼 울트라 휼륭한 인간입니다.</p>
-        <h2>관심 분야</h2>
-        <ul>
-            <li>인공지능</li>
-            <li>웹 디자인</li>
-            <li>게임 개발</li>
-        </ul>
-        <h2>학습 목표</h2>
-        <ol>
-            <li>HTML과 CSS 기본기 익히기</li>
-            <li>JavaScript로 간단한 게임 만들기</li>
-            <li>나만의 웹 서비스 완성하기</li>
-        </ol>
-        <a href="about.html">자세히 보기</a>
-        <section>
-            <h2>클릭 카운터</h2>
-            <p id="count">0</p>
-            <button id="plus" type="button">+1</button>
-            <button id="minus" type="button">-1</button>
-            <button id="reset" type="button">초기화</button>
-            <p id="message"></p>
-        </section>
+    <main class="feed">
+      <section class="hero-section" aria-label="인기 게임">
+        <h1>잠시 쉬어가고 싶으신가요?</h1>
+        <p class="section-subtitle">가장 인기 있는 게임을 지금 시작해 보세요</p>
+
+        <div class="hero-grid">
+          <a class="hero-card art-tetris" href="games/tetris/index.html">
+            <div class="hero-visual" aria-hidden="true">🧩 1 vs 1 AI</div>
+            <div class="hero-overlay">
+              <div class="hero-meta">
+                <span class="mini-icon" aria-hidden="true">🧱</span>
+                <div>
+                  <h2>테트리스 AI 대전</h2>
+                  <p>퍼즐 · 7-Bag &amp; 방해 줄 배틀</p>
+                </div>
+              </div>
+              <span class="play-pill">지금 재생</span>
+            </div>
+          </a>
+
+          <div class="sub-grid">
+            <a class="sub-card art-rps" href="games/rps/index.html">
+              <div class="sub-art" aria-hidden="true">✌️✊✋</div>
+              <div class="sub-info">
+                <strong>캠퍼스 가위바위보</strong>
+                <span>아케이드 · 5라운드</span>
+              </div>
+            </a>
+
+            <a class="sub-card art-blackjack" href="games/blackjack/index.html">
+              <div class="sub-art" aria-hidden="true">♠️ 21 ♥️</div>
+              <div class="sub-info">
+                <strong>교육용 블랙잭</strong>
+                <span>카드 · 딜러 S17</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="recommend-section" aria-label="맞춤 추천 게임">
+        <h2 class="section-heading">맞춤 추천 게임</h2>
+
+        <div id="recommend-grid" class="recommend-grid">
+          <a class="recommend-card art-rps" href="games/rps/index.html" data-category="아케이드" data-title="캠퍼스 가위바위보 아케이드">
+            <div class="poster-art" aria-hidden="true">✌️</div>
+            <div class="poster-footer">
+              <span class="mini-icon" aria-hidden="true">✊</span>
+              <div>
+                <strong>캠퍼스 가위바위보</strong>
+                <span>아케이드</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="recommend-card art-tetris" href="games/tetris/index.html" data-category="퍼즐" data-title="테트리스 AI 대전 퍼즐 블록">
+            <div class="poster-art" aria-hidden="true">🧱</div>
+            <div class="poster-footer">
+              <span class="mini-icon" aria-hidden="true">🧩</span>
+              <div>
+                <strong>테트리스 AI 대전</strong>
+                <span>퍼즐</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="recommend-card art-blackjack" href="games/blackjack/index.html" data-category="카드" data-title="교육용 블랙잭 카드 21">
+            <div class="poster-art" aria-hidden="true">🃏</div>
+            <div class="poster-footer">
+              <span class="mini-icon" aria-hidden="true">♠️</span>
+              <div>
+                <strong>교육용 블랙잭</strong>
+                <span>카드</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <p id="empty-message" class="empty-message" hidden>조건에 맞는 게임이 없습니다.</p>
+      </section>
     </main>
-</body>
+  </div>
 
+  <script>
+    (function () {
+      const searchInput = document.getElementById('game-search');
+      const categoryButtons = Array.from(document.querySelectorAll('.category-btn'));
+      const cards = Array.from(document.querySelectorAll('.recommend-card'));
+      const emptyMessage = document.getElementById('empty-message');
+      let activeCategory = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+          const matchesSearch = !keyword || (card.dataset.title || '').toLowerCase().includes(keyword);
+          const visible = matchesCategory && matchesSearch;
+          card.hidden = !visible;
+          if (visible) {
+            visibleCount += 1;
+          }
+        });
+
+        emptyMessage.hidden = visibleCount > 0;
+      }
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          categoryButtons.forEach((other) => {
+            const isCurrent = other === btn;
+            other.classList.toggle('is-active', isCurrent);
+            other.setAttribute('aria-pressed', String(isCurrent));
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
 </html>
